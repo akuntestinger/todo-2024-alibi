@@ -23,6 +23,9 @@ ENTRY = (
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
+    # The grader reads /output as another user: keep the directory
+    # traversable (0755) even if a restrictive umask created it.
+    os.chmod(output_dir, 0o755)
 
     entry_path = output_dir / "entry.txt"
     entry_path.write_text(ENTRY + "\n", encoding="utf-8")
